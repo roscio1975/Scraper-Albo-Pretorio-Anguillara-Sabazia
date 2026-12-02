@@ -38,7 +38,7 @@ usage: scraper_albo.py [-h] [--livello-log {debug,info,error}]
                        [--ignora-stato [true|false]] [--ocr [true|false]]
                        [--ocr-lingua LINGUA] [--ollama-url URL]
                        [--omlx-url URL] [--invia-mail [true|false]]
-                       [--escludi DESCRIZIONE|PATTERN] [--diario [true|false]]
+                       [--escludi TESTO|PATTERN] [--diario [true|false]]
 
 Scraper dell'albo pretorio: legge gli atti, ricava i link dei PDF,
 li scarica e (opzionale) li riassume con un LLM (Omlx oppure Ollama).
@@ -116,12 +116,14 @@ altre opzioni:
                         invia una mail con la tabella finale in allegato
                         (destinatari in receipts.txt, password SMTP nella
                         variabile d'ambiente SMTP_PASSWORD) (default: True)
-  --escludi DESCRIZIONE|PATTERN
-                        descrizione di un allegato da escludere, come appare
-                        nella modale (si può ripetere); il confronto ignora
-                        maiuscole/minuscole e spazi e `*` vale come jolly (es.
-                        "*matrimonio*"); si aggiunge a quelle già escluse:
-                        VISTO CONTABILE PER LIQUIDAZIONI (default: None)
+  --escludi TESTO|PATTERN
+                        titolo di un atto o descrizione di un allegato da
+                        escludere (si può ripetere); il testo può stare in
+                        qualunque punto e il confronto ignora
+                        maiuscole/minuscole e spazi, con `*` come jolly (es.
+                        "matrimoni" esclude gli atti di matrimonio); si
+                        aggiunge a quelli già esclusi: VISTO CONTABILE PER
+                        LIQUIDAZIONI (default: None)
   --diario [true|false]
                         non fa scraping: crea un diario in linguaggio semplice
                         (testo del provider LLM + tabella) a partire dal file
@@ -140,10 +142,9 @@ esempi:
                                                           riassunti con Ollama e il modello locale
   python scraper_albo.py --riassumi true --provider ollama --modello gemma3:12b
                                                           riassunti con un modello Ollama a scelta
+  python scraper_albo.py --escludi "matrimoni"            esclude gli atti di matrimonio
   python scraper_albo.py --escludi "VISTO CONTABILE PER IMPEGNI"
                                                           esclude anche questo tipo di allegato
-  python scraper_albo.py --escludi "*matrimonio*"         esclude ogni allegato che contiene
-                                                          "matrimonio" (maiuscole ignorate)
   python scraper_albo.py --invia-mail false               non invia la tabella per mail
   python scraper_albo.py --output risultati.html          nome del file HTML con la tabella finale
   python scraper_albo.py --diario --output risultati.html diario discorsivo dal file già prodotto
@@ -183,8 +184,10 @@ tabella» apre nel browser il file prodotto.
   scorrono il modulo; i tre pulsanti restano sempre visibili in basso.
 - Gli altri argomenti fanno da valori iniziali: ad esempio
   `python scraper_albo.py --tui --provider ollama --modello gemma3:12b`.
-- «Allegati da escludere» accetta una voce per riga, con lo stesso significato di `--escludi`
-  (il jolly `*` è supportato: `*matrimonio*`).
+- «Atti o allegati da escludere» accetta una voce per riga, con lo stesso significato di
+  `--escludi`: se il testo compare nel titolo dell'atto, l'atto non entra nella tabella; se
+  compare nella descrizione di un allegato, quell'allegato non viene scaricato (il jolly `*`
+  è supportato).
 - La TUI richiede la libreria **Textual**, già compresa in `requirements.txt`; se manca, il
   programma lo segnala con il comando da eseguire.
 - Serve un terminale vero (Terminale, iTerm2, VS Code con terminale integrato…). Se lo standard
