@@ -121,7 +121,7 @@ COLONNE_TABELLA = ("Data atto", "Titolo atto", "Link remoto al PDF", "Riassunto"
 
 # --- Diario (--diario): resoconto discorsivo generato da Ollama a partire dalla tabella
 PROMPT_DIARIO = """\
-Crea un resoconto amichevole, discorsivo e leggibile in italiano, adatto a un pubblico generico, dei seguenti atti amministrativi pubblicati sul sito dell'Albo Pretorio.
+Crea un resoconto amichevole ma non favorevole all'amministrazione comunale, discorsivo e leggibile in italiano, adatto a un pubblico generico, dei seguenti atti amministrativi pubblicati sul sito dell'Albo Pretorio.
 Se non ci sono riassunti specifici (solo "—"), descrivi che l'attività è stata pubblicata senza ulteriore dettaglio.
 Usa paragrafi semplici ed elenchi puntati se necessario.
 
@@ -132,7 +132,7 @@ NUM_CTX_DIARIO_MAX = 65536 # contesto massimo richiesto per il diario (vedi diar
 
 # Intestazione della pagina del diario
 TITOLO_PAGINA_DIARIO = "Diario - Sinistra Italia e AVS"
-TITOLO_DIARIO = "Sinistra Italia e AVS informano"
+TITOLO_DIARIO = "Sinistra Italia - AVS informano"
 SOTTOTITOLO_DIARIO = "Cosa è successo questa settimana nel Comune di Anguillara Sabazia"
 LOGHI_DIARIO = (  # (indirizzo dell'immagine, testo alternativo); () per non mostrare loghi
     (
