@@ -273,10 +273,12 @@ def _normalizza(testo: str) -> str:
 
 def _pattern_esclusi(escludi: Iterable[str]) -> list[tuple[str, re.Pattern[str]]]:
     """
-    Traduce le voci di `escludi` in espressioni regolari da confrontare con la
-    descrizione normalizzata di un allegato. `*` è un jolly: "*matrimonio*" esclude
-    ogni descrizione che contiene la parola, "VISTO*" quelle che iniziano con "VISTO".
-    Senza `*` il confronto è esatto. Maiuscole/minuscole e spazi multipli sono ignorati.
+    Traduce le voci di `escludi` in espressioni regolari da cercare nel titolo
+    dell'atto e nella descrizione di un allegato. `*` è un jolly: "*matrimonio*"
+    corrisponde a ogni testo che contiene la parola, "VISTO*" a quelli che iniziano
+    con "VISTO". Senza `*` basta che il testo contenga la voce ("matrimoni" esclude
+    anche "PUBBLICAZIONE DI MATRIMONIO..."). Maiuscole/minuscole e spazi multipli
+    sono ignorati.
     """
     pattern: list[tuple[str, re.Pattern[str]]] = []
     for voce in escludi:
@@ -286,6 +288,27 @@ def _pattern_esclusi(escludi: Iterable[str]) -> list[tuple[str, re.Pattern[str]]
         parti = (re.escape(parte) for parte in normalizzata.split("*"))
         pattern.append((voce.strip(), re.compile(".*".join(parti))))
     return pattern
+
+
+def voce_esclusa(testo: str, escludi: Iterable[str]) -> str | None:
+    """
+    Restituisce la voce di `escludi` che corrisponde a `testo`, oppure None.
+
+    Il confronto è una ricerca (non un'uguaglianza): la voce può stare in qualunque
+    punto del titolo dell'atto o della descrizione dell'allegato. `*` resta un jolly.
+    """
+    return _voce_esclusa_con_pattern(testo, _pattern_esclusi(escludi))
+
+
+def _voce_esclusa_con_pattern(
+    testo: str, pattern: list[tuple[str, re.Pattern[str]]]
+) -> str | None:
+    """Come `voce_esclusa`, ma riusa i pattern già compilati (utile nei cicli)."""
+    normalizzato = _normalizza(testo)
+    for voce, espressione in pattern:
+        if espressione.search(normalizzato):
+            return voce
+    return None
 
 
 def ottieni_link_pdf_atto(
@@ -300,8 +323,8 @@ def ottieni_link_pdf_atto(
     Per ogni allegato la modale mostra tre badge: P7M (busta firmata),
     FILE (documento contenuto nella busta = PDF) e FIRMA (dettagli della firma).
     Si prende "FILE" (URL con P7M=S); se manca, si usano gli altri link fecore02.
-    Le voci di `escludi` sono confrontate con la descrizione dell'allegato ignorando
-    maiuscole/minuscole e spazi; `*` vale come jolly (vedi `_pattern_esclusi`).
+    Le voci di `escludi` sono cercate nella descrizione dell'allegato ignorando
+    maiuscole/minuscole e spazi; `*` vale come jolly (vedi `voce_esclusa`).
     """
     risultati: list[dict] = []
     escluse = _pattern_esclusi(escludi)
@@ -320,11 +343,7 @@ def ottieni_link_pdf_atto(
         riga = righe.nth(j)
         descrizione = (riga.locator("td").first.text_content() or "").strip()
 
-        descrizione_normalizzata = _normalizza(descrizione)
-        esclusa_da = next(
-            (voce for voce, pattern in escluse if pattern.fullmatch(descrizione_normalizzata)),
-            None,
-        )
+        esclusa_da = _voce_esclusa_con_pattern(descrizione, escluse)
         if esclusa_da is not None:
             logger.debug(
                 f"[riga {indice_riga}] allegato escluso da {esclusa_da!r}: "

@@ -77,10 +77,9 @@ esempi:
                                                           riassunti con Ollama e il modello locale
   python scraper_albo.py --riassumi true --provider ollama --modello gemma3:12b
                                                           riassunti con un modello Ollama a scelta
+  python scraper_albo.py --escludi "matrimoni"            esclude gli atti di matrimonio
   python scraper_albo.py --escludi "VISTO CONTABILE PER IMPEGNI"
                                                           esclude anche questo tipo di allegato
-  python scraper_albo.py --escludi "*matrimonio*"         esclude ogni allegato che contiene
-                                                          "matrimonio" (maiuscole ignorate)
   python scraper_albo.py --invia-mail false               non invia la tabella per mail
   python scraper_albo.py --output risultati.html          nome del file HTML con la tabella finale
   python scraper_albo.py --diario --output risultati.html diario discorsivo dal file già prodotto
@@ -210,10 +209,11 @@ def _crea_parser() -> argparse.ArgumentParser:
         "password SMTP nella variabile d'ambiente SMTP_PASSWORD)", **bool_kw,
     )
     altre.add_argument(
-        "--escludi", action="append", metavar="DESCRIZIONE|PATTERN",
-        help="descrizione di un allegato da escludere, come appare nella modale "
-        "(si può ripetere); il confronto ignora maiuscole/minuscole e spazi e `*` vale "
-        "come jolly (es. \"*matrimonio*\"); si aggiunge a quelle già escluse: "
+        "--escludi", action="append", metavar="TESTO|PATTERN",
+        help="titolo di un atto o descrizione di un allegato da escludere (si può "
+        "ripetere); il testo può stare in qualunque punto e il confronto ignora "
+        "maiuscole/minuscole e spazi, con `*` come jolly (es. \"matrimoni\" esclude "
+        "gli atti di matrimonio); si aggiunge a quelli già esclusi: "
         + ", ".join(DESCRIZIONI_ESCLUSE),
     )
 

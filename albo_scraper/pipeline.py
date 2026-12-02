@@ -32,6 +32,7 @@ from .sito import (
     ottieni_link_pdf_atto,
     parse_tabella,
     vai_a_pagina_successiva,
+    voce_esclusa,
 )
 from .stato import StatoAtti, adesso
 
@@ -251,6 +252,14 @@ def _elabora_pagine(page: Page, context: BrowserContext, imp: Impostazioni) -> l
         troppi_errori = False
         for atto in da_elaborare:
             atto["pagina"] = numero
+            # Le esclusioni valgono anche per il titolo: un atto che corrisponde
+            # (es. "matrimoni") non entra affatto nella tabella, senza aprire la modale.
+            escluso_da = voce_esclusa(atto["testo_atto"], imp.escludi)
+            if escluso_da is not None:
+                logger.info(
+                    f"Atto escluso da {escluso_da!r}: {atto['testo_atto'][:80]}"
+                )
+                continue
             if _elabora_atto(page, context, atto, imp):
                 errori_consecutivi = 0
             else:
@@ -325,10 +334,11 @@ def stampa_link_pdf(
     I documenti già scaricati e riassunti in precedenza sono registrati in `stato_file`
     (JSON) e non vengono rifatti; `stato_file=None` disattiva la memoria e
     `ignora_stato=True` rifà tutto ma aggiorna comunque il file.
-    Gli allegati con una descrizione che corrisponde a una voce di `escludi` (vedi
-    DESCRIZIONI_ESCLUSE) non vengono scaricati, riassunti né inseriti nei risultati.
-    Il confronto ignora maiuscole/minuscole e spazi; in ogni voce `*` è un jolly
-    (es. "*matrimonio*" esclude ogni descrizione che contiene la parola).
+    Gli atti il cui titolo corrisponde a una voce di `escludi` non entrano nella tabella;
+    gli allegati la cui descrizione corrisponde non vengono scaricati, riassunti né
+    inseriti nei risultati. Il confronto è una ricerca che ignora maiuscole/minuscole e
+    spazi; in ogni voce `*` è un jolly (es. "matrimoni" esclude gli atti di matrimonio,
+    "*matrimonio*" esclude ogni descrizione che contiene la parola).
 
     Selezione degli atti (la tabella va dal più recente al più vecchio):
     - dal/al/campo filtrano per data (vedi filtra_per_data);

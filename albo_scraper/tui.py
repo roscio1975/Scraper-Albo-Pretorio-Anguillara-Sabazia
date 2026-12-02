@@ -497,11 +497,11 @@ class TuiAlbo(App[None]):
 
                 with Vertical(classes="blocco", id="blocco-escludi"):
                     yield Label(
-                        "Allegati da escludere (uno per riga; * è un jolly)",
+                        "Atti o allegati da escludere (uno per riga; * è un jolly)",
                         classes="intestazione",
                     )
                     yield TextArea(
-                        placeholder="es. *matrimonio*\nVISTO CONTABILE PER IMPEGNI",
+                        placeholder="es. matrimoni\nVISTO CONTABILE PER IMPEGNI",
                         id="escludi",
                     )
 
