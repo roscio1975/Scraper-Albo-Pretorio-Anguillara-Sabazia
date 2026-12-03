@@ -82,7 +82,7 @@ esempi:
                                                           esclude anche questo tipo di allegato
   python scraper_albo.py --invia-mail false               non invia la tabella per mail
   python scraper_albo.py --output risultati.html          nome del file HTML con la tabella finale
-  python scraper_albo.py --diario --output risultati.html diario discorsivo dal file già prodotto
+  python scraper_albo.py --diario --output risultati.html diario dal punto di vista di AVS
   python scraper_albo.py --livello-log debug --log file   log dettagliato solo su file
   python scraper_albo.py --debug true                     salva HTML/screenshot di tabella e modale
   python scraper_albo.py --tui                            interfaccia a schermo intero per impostare i parametri
@@ -219,10 +219,10 @@ def _crea_parser() -> argparse.ArgumentParser:
 
     altre.add_argument(
         "--diario", default=False,
-        help="non fa scraping: crea un diario in linguaggio semplice (testo del provider "
-        "LLM + tabella) a partire dal file --output già prodotto e lo salva come "
-        "diario_atti.html nella stessa cartella. Usa --provider, --modello e l'URL del "
-        "provider; non invia la mail", **bool_kw,
+        help="non fa scraping: crea un diario in linguaggio semplice scritto dal punto "
+        "di vista di AVS (testo del provider LLM + tabella) a partire dal file --output "
+        "già prodotto e lo salva come diario_atti.html nella stessa cartella. Usa "
+        "--provider, --modello e l'URL del provider; non invia la mail", **bool_kw,
     )
 
     return parser

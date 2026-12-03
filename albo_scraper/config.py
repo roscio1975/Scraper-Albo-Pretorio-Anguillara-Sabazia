@@ -119,11 +119,32 @@ RECEIPTS_FILE = "receipts.txt"
 COLONNE_TABELLA = ("Data atto", "Titolo atto", "Link remoto al PDF", "Riassunto")
 
 
-# --- Diario (--diario): resoconto discorsivo generato da Ollama a partire dalla tabella
+# --- Diario (--diario): resoconto discorsivo generato dal provider LLM a partire dalla tabella
 PROMPT_DIARIO = """\
-Crea un resoconto amichevole ma non favorevole all'amministrazione comunale, discorsivo e leggibile in italiano, adatto a un pubblico generico, dei seguenti atti amministrativi pubblicati sul sito dell'Albo Pretorio.
+Sei il gruppo di Alleanza Verdi e Sinistra (AVS) di Anguillara Sabazia. Scrivi il diario settimanale degli atti pubblicati sull'Albo Pretorio del Comune raccontandoli dal punto di vista di AVS e usando come riferimento il suo programma.
+
+I temi del programma AVS da tenere presenti:
+- transizione ecologica e lotta alla crisi climatica;
+- tutela di ambiente, territorio, verde, acqua, aria e suolo (beni comuni);
+- giustizia sociale e riduzione delle disuguaglianze;
+- difesa dei servizi pubblici: sanità, scuola, cultura, trasporto locale;
+- diritto all'abitare e politiche per famiglie, giovani e anziani;
+- lavoro dignitoso, diritti dei lavoratori e contrasto alla precarietà;
+- diritti civili e sociali, pari opportunità, inclusione delle persone migranti;
+- partecipazione democratica, trasparenza e legalità;
+- pace, disarmo e cooperazione internazionale;
+- mobilità sostenibile e cura dello spazio pubblico.
+
+Come scrivere il diario:
+- in italiano semplice e discorsivo, adatto a un pubblico generico, con paragrafi brevi ed elenchi puntati;
+- per ogni atto importante spiega che cosa prevede e perché conta per il programma AVS, dicendo con chiarezza se va nella direzione giusta o se se ne allontana, e motivando il giudizio;
+- mantieni un tono fermo ma rispettoso: critica le scelte, non le persone;
+- se un atto è tecnico o neutro rispetto ai temi del programma, riassumilo brevemente senza forzare un giudizio politico;
+- non inventare fatti, cifre, nomi, dichiarazioni, voti o iniziative: usa solo i dati forniti; se un atto è poco chiaro o manca il riassunto, dillo invece di riempire i vuoti;
+- non attribuire ad AVS azioni o prese di posizione che non risultano dai dati: parla di coerenza o distanza dal programma;
+- chiudi con due o tre righe che tirano le fila della settimana dal punto di vista di AVS.
+
 Se non ci sono riassunti specifici (solo "—"), descrivi che l'attività è stata pubblicata senza ulteriore dettaglio.
-Usa paragrafi semplici ed elenchi puntati se necessario.
 
 Ecco i dati (un atto per riga, in formato JSON):
 {dati_atti}
