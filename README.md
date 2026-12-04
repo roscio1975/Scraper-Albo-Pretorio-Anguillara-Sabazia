@@ -126,10 +126,11 @@ altre opzioni:
                         LIQUIDAZIONI (default: None)
   --diario [true|false]
                         non fa scraping: crea un diario in linguaggio semplice
-                        (testo del provider LLM + tabella) a partire dal file
-                        --output già prodotto e lo salva come diario_atti.html
-                        nella stessa cartella. Usa --provider, --modello e
-                        l'URL del provider; non invia la mail (default: False)
+                        scritto dal punto di vista di AVS (testo del provider
+                        LLM + tabella) a partire dal file --output già
+                        prodotto e lo salva come diario_atti.html nella stessa
+                        cartella. Usa --provider, --modello e l'URL del
+                        provider; non invia la mail (default: False)
 
 esempi:
   python scraper_albo.py                                  link + download dei PDF (prima pagina)
@@ -147,7 +148,7 @@ esempi:
                                                           esclude anche questo tipo di allegato
   python scraper_albo.py --invia-mail false               non invia la tabella per mail
   python scraper_albo.py --output risultati.html          nome del file HTML con la tabella finale
-  python scraper_albo.py --diario --output risultati.html diario discorsivo dal file già prodotto
+  python scraper_albo.py --diario --output risultati.html diario dal punto di vista di AVS
   python scraper_albo.py --livello-log debug --log file   log dettagliato solo su file
   python scraper_albo.py --debug true                     salva HTML/screenshot di tabella e modale
   python scraper_albo.py --tui                            interfaccia a schermo intero per impostare i parametri
@@ -171,7 +172,7 @@ diretta (oltre che sul file di log). La modalità si sceglie in alto:
 | Modalità | Cosa fa |
 |---|---|
 | **Scraping** | legge gli atti, scarica i PDF, li riassume (se attivo) e scrive la tabella |
-| **Diario** | crea `diario_atti.html` dalla tabella già prodotta (come `--diario`) |
+| **Diario** | crea `diario_atti.html` dal punto di vista di AVS, dalla tabella già prodotta (come `--diario`) |
 | **Debug** | salva HTML e screenshot di tabella e modale (come `--debug`) |
 
 Il modulo mostra solo i campi utili alla modalità scelta. «Avvia» esegue il lavoro in un thread

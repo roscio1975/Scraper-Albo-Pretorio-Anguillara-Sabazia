@@ -641,7 +641,7 @@ class TuiAlbo(App[None]):
 
         suggerimenti = {
             "scraping": "Legge gli atti, scarica i PDF e scrive la tabella HTML.",
-            "diario": "Crea diario_atti.html dalla tabella indicata in «Tabella HTML in uscita».",
+            "diario": "Crea diario_atti.html dal punto di vista di AVS dalla tabella indicata in «Tabella HTML in uscita».",
             "debug": "Salva HTML e screenshot di tabella e modale, poi esce.",
         }
         self.query_one("#esito", Static).update(f"Modalità: {suggerimenti.get(modalita, '')}")
